@@ -214,6 +214,17 @@ function getDocumentOrigin() {
     return origin;
 }
 
+/*
+ * The `event.origin` of a message an extension page posts. Cut from getURL rather
+ * than read from `new URL(...).origin`: by the URL standard a scheme that is not
+ * http(s), ws(s), ftp or file has the opaque origin "null", so
+ * moz-extension:// and safari-web-extension:// URLs come back as "null" -- and a
+ * check against that would take every sandboxed frame for an extension page.
+ */
+function getExtensionOrigin() {
+    return chrome.runtime.getURL("/").replace(/\/$/, "");
+}
+
 function generateQuickGuid() {
     return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 }
@@ -1244,6 +1255,7 @@ export {
     getColor,
     getCssSelectorsOfEditable,
     getDocumentOrigin,
+    getExtensionOrigin,
     getElements,
     getLargeElements,
     getRealEdit,
